@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字机井GIS可视化平台（演示）</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/well.css">
+</head>
+<body>
+    <div class="mobile-page well-demo-page">
+        <div class="mobile-header">
+            <button class="back-btn" onclick="history.back()"><i class="fas fa-arrow-left"></i></button>
+            <h1>数字机井GIS可视化平台 (演示)</h1>
+        </div>
+        <div class="mobile-content">
+            <div class="card">
+                <div class="map-hero">
+                    <div class="map-media" id="mapMedia"></div>
+                    <div class="map-overlay">
+                        <div class="map-tag green">正常机井 · 实时在线</div>
+                        <div class="map-tag red">故障机井 · 等待维修</div>
+                        <div class="map-tag blue">维修中机井 · 处理中</div>
+                    </div>
+                </div>
+                <div class="cta-box">
+                    <button class="btn" onclick="window.location.href='well-marketing.html'">申请完整功能演示</button>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <script src="scripts/well-demo.js"></script>
+</body>
+\n</html>
+

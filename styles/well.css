@@ -1,0 +1,153 @@
+.well-center-page .card-subtitle { font-size: 12px; color: #666; }
+
+/* 运营数据看板：每行4个卡片，紧凑布局 */
+.well-center-page .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 0;
+}
+
+.well-center-page .stat-card {
+    background: white;
+    border-radius: 8px;
+    padding: 12px 8px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f0f0f0;
+}
+
+.well-center-page .stat-number {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0aa06e;
+    margin-bottom: 4px;
+    line-height: 1.2;
+}
+
+.well-center-page .stat-label {
+    font-size: 10px;
+    color: #666;
+    line-height: 1.2;
+}
+
+.auth-locked { text-align: center; color: #666; }
+.auth-locked i { color: #999; margin-bottom: 8px; }
+.auth-locked .auth-actions { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+.auth-dashboard .dashboard-grid { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; margin-bottom: 10px; }
+.donut { width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(#0aa06e 0deg, #0aa06e 0deg, #e9ecef 0deg); position: relative; }
+.donut::after { content: ''; position: absolute; inset: 12px; background: #fff; border-radius: 50%; }
+.donut-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0aa06e; }
+.dashboard-right .kv { font-size: 14px; color: #333; margin: 6px 0; }
+.stats-grid.small { grid-template-columns: repeat(3, 1fr); }
+.stat-card.small { padding: 12px; }
+
+.demo-entry { font-size: 14px; color: #333; }
+.demo-entry .demo-link { color: #0aa06e; text-decoration: none; font-weight: 600; }
+
+/* 弹窗样式 */
+.well-dialog { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 3000; }
+.well-dialog.show { display: flex; }
+.well-dialog-content { background: #2b2b2b; color: #fff; border-radius: 10px; width: 88%; max-width: 360px; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
+.well-dialog-header { background: transparent; padding: 18px 16px 6px 16px; display: flex; align-items: center; justify-content: space-between; }
+.well-dialog-header h3 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+.well-close { background: transparent; border: none; color: #bbb; font-size: 22px; cursor: pointer; }
+.well-dialog-body { padding: 0 16px 16px 16px; color: #dfe4ea; font-size: 16px; }
+.well-dialog-footer { padding: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(255,255,255,0.08); }
+.well-dialog-footer .btn { border-radius: 0; background: transparent; color: #8fa5ff; padding: 14px 0; font-size: 18px; }
+.well-dialog-footer .btn.btn-secondary { background: rgba(255,255,255,0.06); color: #d0d0d0; border: none; }
+.well-dialog-footer .btn { background: rgba(255,255,255,0.06); border: none; }
+
+/* 演示页样式 */
+.map-hero { position: relative; border-radius: 12px; overflow: hidden; }
+.map-media { background: url('https://images.unsplash.com/photo-1527489377706-5bf97e608852?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat; width: 100%; height: 280px; }
+.map-overlay { position: absolute; left: 10px; top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.map-tag { background: rgba(255,255,255,0.9); padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; color: #333; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+.map-tag.green { border-left: 4px solid #28a745; }
+.map-tag.red { border-left: 4px solid #dc3545; }
+.map-tag.blue { border-left: 4px solid #007bff; }
+.cta-box { text-align: center; margin-top: 12px; }
+
+/* 核心功能入口：4列x4行 圆角矩形卡片 */
+.well-features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+.well-feature-item {
+    background: #f7fffb;
+    border: 1px solid #e6f6f0;
+    border-radius: 12px;
+    padding: 14px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.well-feature-item:hover { box-shadow: 0 4px 12px rgba(10,160,110,0.12); transform: translateY(-2px); }
+.well-feature-item:active { transform: translateY(0); }
+.wfi-icon { width: 38px; height: 38px; border-radius: 10px; margin: 0 auto 6px; background: linear-gradient(135deg, #21c08b, #0aa06e); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.wfi-text { font-size: 12px; color: #333; }
+
+@media (max-width: 768px) {
+    .well-features { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .wfi-icon { width: 34px; height: 34px; font-size: 14px; }
+    .wfi-text { font-size: 11px; }
+}
+
+/* 模拟地图样式 */
+.well-mini-map {
+    position: relative;
+    height: 180px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e8f5e8, #cfe9ff);
+    overflow: hidden;
+}
+.well-marker { position: absolute; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 4px rgba(255,255,255,0.7); }
+.well-marker.ok { background: #28a745; }
+.well-marker.fault { background: #dc3545; }
+.well-marker.repairing { background: #007bff; }
+.well-mini-map .legend { position: absolute; right: 10px; bottom: 8px; background: rgba(255,255,255,0.9); border-radius: 8px; padding: 4px 8px; font-size: 12px; display: flex; align-items: center; gap: 8px; }
+.legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+.legend .dot.ok { background: #28a745; }
+.legend .dot.fault { background: #dc3545; }
+.legend .dot.repairing { background: #007bff; }
+.legend .mini-link { margin-left: 6px; color: #0aa06e; text-decoration: none; font-size: 12px; }
+
+/* 推广页样式 */
+.value-list { display: flex; flex-direction: column; gap: 10px; }
+.value-item { display: flex; gap: 10px; align-items: flex-start; color: #333; font-size: 14px; }
+.value-item i { color: #0aa06e; margin-top: 2px; }
+.lead-form .checkboxes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; color: #333; font-size: 14px; }
+.contact-info { display: flex; flex-direction: column; gap: 8px; color: #333; font-size: 14px; }
+.contact-info i { color: #0aa06e; margin-right: 6px; }
+
+@media (max-width: 768px) {
+    .auth-dashboard .dashboard-grid { grid-template-columns: 100px 1fr; }
+    .map-media { height: 220px; }
+    /* 小屏幕下运营数据看板改为每行2个 */
+    .well-center-page .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .well-center-page .stat-card { padding: 10px 6px; }
+    .well-center-page .stat-number { font-size: 16px; }
+    .well-center-page .stat-label { font-size: 9px; }
+}
+
+/* 内嵌场景优化：消除多重滚动条 */
+html, body { height: 100%; }
+.well-center-page { height: 100%; overflow-y: auto; }
+
+/* 隐藏垂直滚动条但保持滚动功能 */
+.well-center-page::-webkit-scrollbar {
+    display: none;
+}
+.well-center-page {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* 营销页与演示页隐藏滚动条 */
+.well-demo-page, .well-marketing-page { height: 100%; overflow-y: auto; }
+.well-demo-page::-webkit-scrollbar, .well-marketing-page::-webkit-scrollbar { display: none; }
+.well-demo-page { -ms-overflow-style: none; scrollbar-width: none; }
+.well-marketing-page { -ms-overflow-style: none; scrollbar-width: none; }
+
+

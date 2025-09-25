@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功能推广与合作落地页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/well.css">
+</head>
+<body>
+    <div class="mobile-page well-marketing-page">
+        <div class="mobile-header">
+            <button class="back-btn" onclick="history.back()"><i class="fas fa-arrow-left"></i></button>
+            <h1>打通农业最后一公里：从智慧灌溉到精准种植</h1>
+            <div class="subtitle">将机井数据融入云农谷 · 释放生产力</div>
+        </div>
+        <div class="mobile-content">
+            <div class="card">
+                <div class="value-list">
+                    <div class="value-item"><i class="fas fa-layer-group"></i><div><b>数据融合，决策更优</b>：用水/电量 × 种植计划/墒情/成本核算 → 按需灌溉、节水节电、精准计价。</div></div>
+                    <div class="value-item"><i class="fas fa-sync"></i><div><b>管理闭环，效率更高</b>：报修-派单-巡检-维修-闭环全链路透明。</div></div>
+                    <div class="value-item"><i class="fas fa-robot"></i><div><b>AI赋能，预测更准</b>：预测性维护，降低中断风险。</div></div>
+                    <div class="value-item"><i class="fas fa-th-large"></i><div><b>统一平台，体验更佳</b>：一站式管理农事与水利设施。</div></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><div class="card-title">申请免费方案咨询</div></div>
+                <form id="leadForm" class="lead-form" onsubmit="return submitLead(event)">
+                    <div class="form-group">
+                        <label class="form-label">您的姓名 *</label>
+                        <input class="form-input" id="leadName" placeholder="请输入姓名" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">联系电话 *</label>
+                        <input class="form-input" id="leadPhone" placeholder="请输入联系电话" inputmode="tel" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">所在单位/组织</label>
+                        <input class="form-input" id="leadOrg" placeholder="选填" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">关注的领域</label>
+                        <div class="checkboxes">
+                            <label><input type="checkbox" value="well_only"/> 仅机井数字化管理</label>
+                            <label><input type="checkbox" value="fusion"/> 机井与种植数据融合</label>
+                            <label><input type="checkbox" value="high_standard"/> 高标准农田整体方案</label>
+                            <label><input type="checkbox" value="other"/> 其他</label>
+                        </div>
+                    </div>
+                    <button class="btn" type="submit">获取专属解决方案</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="contact-info">
+                    <div><i class="fas fa-phone"></i> 官方客服电话：<span id="officialPhone">加载中</span></div>
+                    <div><i class="fas fa-envelope"></i> 官方邮箱：<span id="officialEmail">加载中</span></div>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <script src="scripts/well-marketing.js"></script>
+</body>
+\n</html>
+

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字机井管理平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/well.css">
+</head>
+<body>
+    <div class="mobile-page well-center-page">
+        <div class="mobile-header" id="wellHeader">
+            <button class="back-btn" id="wellBackBtn" style="display:none"><i class="fas fa-arrow-left"></i></button>
+            <h1>数字机井管理平台</h1>
+            <div class="subtitle">实时查询 · 动态显示 · 数据分析</div>
+        </div>
+
+        <div class="mobile-content">
+            <!-- 区域一：运营数据看板（公开） -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">腾跃机井管护平台</div>
+                    <div class="card-subtitle">公开数据 · 实时刷新</div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div id="stat-totalWells" class="stat-number">208,480+</div>
+                        <div class="stat-label">平台管控机井总数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="stat-provinces" class="stat-number">3</div>
+                        <div class="stat-label">覆盖省级行政区</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="stat-countyProjects" class="stat-number">15+</div>
+                        <div class="stat-label">服务区县项目数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="stat-totalRepairs" class="stat-number">13,450+</div>
+                        <div class="stat-label">累计处理维修工单</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="stat-healthRate" class="stat-number">98.5%</div>
+                        <div class="stat-label">当前机井健康率</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="stat-todayReports" class="stat-number">125</div>
+                        <div class="stat-label">今日实时报修数</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 区域二：核心功能入口（跳转） -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">核心功能入口</div>
+                    <div class="card-subtitle">点击后将拉起“机井”小程序</div>
+                </div>
+                <div class="well-features">
+                    <div class="well-feature-item clickable" data-jump="/pages/phone-report/index?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-phone"></i></div>
+                        <div class="wfi-text">电话报修</div>
+                    </div>
+                    <div class="well-feature-item clickable" data-jump="/pages/voice-report/index?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-microphone"></i></div>
+                        <div class="wfi-text">AI报修</div>
+                    </div>
+                    <div class="well-feature-item clickable" data-jump="/pages/report/index?mode=scan&source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-qrcode"></i></div>
+                        <div class="wfi-text">扫码报修</div>
+                    </div>
+                    <div class="well-feature-item clickable" data-jump="/pages/tickets/center?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <div class="wfi-text">工单中心</div>
+                    </div>
+
+                    <div class="well-feature-item clickable" data-jump="/pages/inspect/index?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-search-location"></i></div>
+                        <div class="wfi-text">机井巡检</div>
+                    </div>
+                    <div class="well-feature-item clickable" data-jump="/pages/repair/index?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-tools"></i></div>
+                        <div class="wfi-text">机井维修</div>
+                    </div>
+                    <div class="well-feature-item clickable" data-jump="/pages/inspect/records?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-clipboard-check"></i></div>
+                        <div class="wfi-text">巡检记录</div>
+                    </div>
+                    <div class="well-feature-item clickable" data-jump="/pages/repair/records?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-wrench"></i></div>
+                        <div class="wfi-text">维修记录</div>
+                    </div>
+
+                    <div class="well-feature-item clickable" data-jump="/pages/evaluate/index?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-star"></i></div>
+                        <div class="wfi-text">评价管理</div>
+                    </div>
+                    <div class="well-feature-item clickable" data-jump="/pages/report/manual?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-pen"></i></div>
+                        <div class="wfi-text">报修录入</div>
+                    </div>
+                    <div class="well-feature-item clickable" data-jump="/pages/staff/config?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-user-cog"></i></div>
+                        <div class="wfi-text">人员配置</div>
+                    </div>
+                    <div class="well-feature-item clickable" data-jump="/pages/bind/scan?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-link"></i></div>
+                        <div class="wfi-text">扫码绑定</div>
+                    </div>
+
+                    <div class="well-feature-item clickable" data-jump="/pages/well/add?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-plus-square"></i></div>
+                        <div class="wfi-text">添加机井</div>
+                    </div>
+                    <div class="well-feature-item clickable" data-jump="/pages/bind/records?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-history"></i></div>
+                        <div class="wfi-text">绑定记录</div>
+                    </div>
+                    <div class="well-feature-item clickable" data-jump="/pages/stats/index?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="wfi-text">数据统计</div>
+                    </div>
+                    <div class="well-feature-item clickable" data-jump="/pages/role/levels?source=yunonggu" onclick="confirmJump(this)">
+                        <div class="wfi-icon"><i class="fas fa-sitemap"></i></div>
+                        <div class="wfi-text">分级管理</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 区域三：区域分布模拟地图（公开演示） -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">区域机井分布（演示）</div>
+                    <div class="card-subtitle">模拟地图，仅展示分布与状态示意</div>
+                </div>
+                <div class="well-mini-map">
+                    <div class="well-marker ok" style="left:18%; top:30%" title="正常机井"></div>
+                    <div class="well-marker ok" style="left:36%; top:48%"></div>
+                    <div class="well-marker fault" style="left:54%; top:38%" title="故障机井"></div>
+                    <div class="well-marker repairing" style="left:70%; top:55%" title="维修中"></div>
+                    <div class="legend">
+                        <span class="dot ok"></span> 正常
+                        <span class="dot fault"></span> 故障
+                        <span class="dot repairing"></span> 维修中
+                        <a class="mini-link" href="well-marketing.html">了解详情</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 区域四：演示系统入口 -->
+            <div class="card">
+                <div class="demo-entry">
+                    想了解机井在地图上的直观展示吗？
+                    <a class="demo-link" href="well-demo.html">点击查看演示沙盘 -></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 弹窗：跳转确认 -->
+        <div id="jumpDialog" class="well-dialog">
+            <div class="well-dialog-content">
+                <div class="well-dialog-header">
+                    <h3><i class="fas fa-external-link-alt"></i> 跳转确认</h3>
+                    <button class="well-close" onclick="closeDialog()">×</button>
+                </div>
+                <div class="well-dialog-body">
+                    即将打开“数字机井服务”小程序以继续操作。
+                </div>
+                <div class="well-dialog-footer">
+                    <button class="btn btn-secondary" onclick="closeDialog()">取消</button>
+                    <button class="btn" onclick="proceedJump()">允许</button>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <script src="scripts/well-center.js"></script>
+    <script>
+    (function(){
+        try {
+            if (window.top !== window.self) {
+                document.getElementById('wellBackBtn').style.display = 'none';
+            } else {
+                const btn = document.getElementById('wellBackBtn');
+                btn.style.display = '';
+                btn.onclick = function(){ history.back(); };
+            }
+        } catch(e) {}
+    })();
+    </script>
+</body>
+
+</html>
+
